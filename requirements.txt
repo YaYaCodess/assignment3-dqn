@@ -1,0 +1,5 @@
+gymnasium[classic-control]>=1.2,<2
+matplotlib>=3.6
+moviepy>=2.0
+torch>=2.0
+wandb>=0.31,<1
