@@ -2,6 +2,8 @@
 
 **Feras Ashraf** (4230161) and **Yahia Ayman** (1220293)
 
+View the training configurations, test charts, and evaluation videos together. [Weights & Biases experiment report](https://forge.coreweave.com/wandb/yahia182004-cairo-university/assignment3-dqn-wandb/reports/Assignment-3-DQN-and-Double-DQN--VmlldzoxODM3ODMxMA?accessToken=z6gixnl8ucucyajs0f2k30p53ntih8rgcj17bm1c76risoc20frezmm7lspazrzj)
+
 Across 36 training runs and 600 held-out episodes, DQN learned the strongest CartPole policy. The selected Acrobot and MountainCar agents reached the time limit in all 400 of their final tests.
 
 ## Experimental design
