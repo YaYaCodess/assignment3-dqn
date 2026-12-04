@@ -4,19 +4,19 @@
 
 View the training configurations, test charts, and evaluation videos together. [Weights & Biases experiment report](https://forge.coreweave.com/wandb/yahia182004-cairo-university/assignment3-dqn-wandb/reports/Assignment-3-DQN-and-Double-DQN--VmlldzoxODM3ODMxMA?accessToken=z6gixnl8ucucyajs0f2k30p53ntih8rgcj17bm1c76risoc20frezmm7lspazrzj)
 
-Across 36 training runs and 600 held-out episodes, DQN learned the strongest CartPole policy. The selected Acrobot and MountainCar agents reached the time limit in all 400 of their final tests.
+Across 36 training runs and 600 held-out test episodes, the selected DQN checkpoint balanced the pole longer than the selected DDQN checkpoint. Both Acrobot and both MountainCar checkpoints reached the step limit in every final test.
 
 ## Experimental design
 
 We trained DQN and Double DQN (DDQN) on three Gymnasium environments using PyTorch. Both agents use a Q-network with two 128-unit ReLU layers, Adam, Huber loss, experience replay, and a target network refreshed every 1,000 training steps. DQN uses the maximum target-network value in its update. DDQN chooses the action with the online network and evaluates it with the target network. This separation is intended to reduce the overestimation bias associated with the maximization step. [Van Hasselt et al., 2016](https://arxiv.org/abs/1509.06461)
 
-Each environment and algorithm had a baseline and five configurations that each changed one setting. Each of the 36 trials trained for 100 episodes. Within each environment and algorithm, the six configurations shared a training seed and validation episode seeds. We chose the highest mean return across 10 greedy validation episodes, using trial order to break ties. We tested the six selected checkpoints greedily for 100 episodes each on held-out reset seeds and recorded a separate demonstration episode per policy.
+Each environment and algorithm had a baseline and five configurations that each changed one setting. Each trial trained for 100 episodes with an evolving epsilon-greedy policy. The agent chose a random action with probability epsilon, which decayed per training step to a floor of 0.05, and otherwise chose the action with the highest online Q-value. Within each environment and algorithm, the six configurations shared training and validation reset seeds. We chose the highest mean return across 10 episodes in which the final network acted greedily, using trial order to break ties. We then loaded each selected checkpoint for 100 greedy test episodes on held-out reset seeds and a separate recorded demonstration.
 
-Training times are the measured wall-clock seconds for each selected trial up to the end of training. Longer training episodes can mean more updates even with the same episode budget. Each test episode's wall-clock time covers the environment and model steps after reset, without rendering. Test step counts and returns measure policy outcomes, while wall-clock test duration also varies with implementation and system load.
+Training time covers the selected trial through its last training episode. The test timer starts after each reset and covers the model and environment steps in an unrendered evaluation. The test figures show both episode length in steps and wall-clock duration. System load can affect duration even when the episode length is fixed.
 
 ## Final test results
 
-All test metrics are mean ± population standard deviation over 100 episodes. Higher return is better in each environment. The timing and return comparisons describe these runs, which used different seeds for DQN and DDQN.
+All test metrics are mean ± population standard deviation over 100 episodes per checkpoint. Higher return is better in each environment.
 
 | Environment | Method | Selected setup | Training (s) | Test return | Test steps | Test time (ms) |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -35,19 +35,27 @@ DQN trained in 9.61 s over 2,519 environment steps, compared with 7.38 s and 1,7
 
 ### Acrobot-v1
 
-DDQN trained for 112.04 s over 27,720 environment steps, compared with 88.25 s and 24,771 steps for DQN. The two agents achieved the same final return. Every test episode used all 500 steps and returned −500 under both policies. The zero standard deviation in steps reflects repeated timeouts. Wall-clock durations still varied, with means of 112.80 ms for DQN and 146.24 ms for DDQN. Acrobot's three discrete torque choices suit Q-learning, but they must be applied in sequence to build momentum, and each non-goal step yields the same penalty. Neither learned greedy policy completed that swing-up within the tested budget. [Gymnasium Acrobot documentation](https://gymnasium.farama.org/environments/classic_control/acrobot/#rewards)
+DDQN trained for 112.04 s over 27,720 environment steps, compared with 88.25 s and 24,771 steps for DQN. Every test used all 500 steps and returned −500 under both policies. Acrobot awards 0 on reaching the target and −1 on other steps, so the recorded returns show that neither policy reached the target. Wall-clock durations still varied, with means of 112.80 ms for DQN and 146.24 ms for DDQN. The three discrete torque choices suit a Q-network, but repeated torque choices must build momentum and the uniform penalty gives little feedback before the swing-up. [Gymnasium Acrobot documentation](https://gymnasium.farama.org/environments/classic_control/acrobot/#rewards)
 
 ![Acrobot test episode length and wall-clock time for both policies](results/figures/Acrobot-v1-test-episodes.png)
 
+#### Acrobot training and test gap
+
+The baseline training logs show 90 of 100 DQN episodes and 82 of 100 DDQN episodes reaching the target before 500 steps. The rolling 10-episode means peaked at −161.10 for DQN (episode 84) and −171.10 for DDQN (episode 88), then fell to −220.60 and −220.50 in the last 10 episodes. Even in those last 10, with epsilon at 0.05, DQN finished 9 episodes early and DDQN finished all 10. Late exploratory returns declined from their peaks and still included frequent successes.
+
+Training updated the online network within episodes. Validation used the final online network's greedy actions, then the runner saved those weights. Test loaded them into a fresh agent and used greedy actions again. Replaying the saved Acrobot baselines reproduced all 10 validation and 100 test returns per agent at −500. The same checkpoints also scored −500 on all 100 original training reset seeds when evaluated greedily. A separate diagnostic on those same resets, with the checkpoints frozen and epsilon fixed at 0.05 (action RNG seed 2026), produced 0 early finishes for DQN and 8 for DDQN. [Agent and checkpoint code](dqn.py) · [Evaluation code](run_experiments.py)
+
+Random actions helped some episodes of the frozen DDQN checkpoint in that diagnostic. The much larger gap to exploratory training may also reflect changes in the online policy during and between training episodes. Only the final checkpoint is available for each trial, so the greedy performance of earlier weights remains unknown.
+
 ### MountainCar-v0
 
-The selected baselines both trained on 20,000 transitions and took similar wall-clock times, 11.89 s for DQN and 12.08 s for DDQN. Both timed out after 200 steps in every final test, and the termination flags confirm that neither reached the goal. The flat step counts show repeatable failure, with minor variation in wall-clock time. The small observation vector and three actions fit a Q-network, but the car must first build momentum by moving away from the goal. The uniform step penalty offers little guidance for discovering this sequence. The observed results show that the tested exploration schedules and 100-episode budget were insufficient for these agents to learn a reliable policy. [Gymnasium MountainCar documentation](https://gymnasium.farama.org/environments/classic_control/mountain_car/#reward)
+The selected baselines both trained on 20,000 transitions and took similar wall-clock times, 11.89 s for DQN and 12.08 s for DDQN. Both timed out after 200 steps in every final test. The saved flags record truncation without goal termination. The flat step counts show consistent failure, with minor variation in wall-clock time. The small observation vector and three actions fit a Q-network, but the car must first build momentum by moving away from the goal. The uniform step penalty offers little guidance for discovering this sequence. The selected checkpoints failed on every tested starting state under this 100-episode training budget. [Gymnasium MountainCar documentation](https://gymnasium.farama.org/environments/classic_control/mountain_car/#reward)
 
 ![MountainCar test episode length and wall-clock time for both policies](results/figures/MountainCar-v0-test-episodes.png)
 
 ## Hyperparameter effects
 
-The tables compare the mean return over all 100 training episodes, during which exploration is active, with the 10-episode greedy validation return. The five variants test a shorter discount horizon, faster exploration decay, a smaller optimizer step, a shorter replay history, and smaller replay batches. Batch size also sets how many transitions must be collected before the first update.
+Training means average all 100 episodes under the evolving epsilon-greedy policy. Validation means average 10 greedy episodes from the final checkpoint of each trial. The 100-episode greedy tests above use only the selected checkpoint per environment and algorithm. The five variants reduce the weight on distant rewards, accelerate per-step exploration decay, reduce the Adam step size, limit stored replay transitions, or sample fewer transitions per update. The smaller batch also starts updates after 32 transitions instead of 64.
 
 ![Rolling training returns and final greedy validation means from W&B histories](results/figures/training-validation-returns.png)
 
@@ -62,7 +70,7 @@ The tables compare the mean return over all 100 training episodes, during which 
 | Replay capacity 50,000 → 10,000 | 25.05 | 34.60 | 19.99 | 17.00 |
 | Learning batch size 64 → 32 | 22.48 | 17.40 | 17.71 | 16.40 |
 
-Lowering the discount improved DQN validation by 92.60 points and reduced DDQN validation by 7.90. Faster epsilon decay gave DQN its highest mean training return, but lowered greedy validation for both methods. The smaller learning rate hurt DQN and gave DDQN its best validation result. The replay capacity change left both methods' curves and validation means identical because each baseline collected fewer than 10,000 transitions. The smaller batch lowered both training and validation returns.
+Lowering gamma improved DQN validation by 92.60 points and reduced DDQN validation by 7.90. Faster epsilon decay gave DQN its highest training mean and lowered greedy validation for both methods. A smaller learning rate reduced DQN validation and gave DDQN its best validation result. At 10,000 replay slots, both methods had identical returns to their baselines because their runs stayed below that capacity. A batch of 32 lowered both methods' training and validation means.
 
 ### Acrobot-v1
 
@@ -75,7 +83,7 @@ Lowering the discount improved DQN validation by 92.60 points and reduced DDQN v
 | Replay capacity 50,000 → 10,000 | −282.68 | −500.00 | −290.52 | −500.00 |
 | Learning batch size 64 → 32 | −307.20 | −500.00 | −292.63 | −500.00 |
 
-All five changes lowered the full-run training mean for both methods. The smaller batch caused the largest drop for DQN (60.39 points), and faster epsilon decay caused the largest drop for DDQN (34.30 points). Faster decay gave both methods a better return over the last 10 training episodes than their baselines. During baseline training, 90 DQN and 82 DDQN episodes reached the target before 500 steps under the evolving epsilon-greedy policies. Every final checkpoint averaged −500 on greedy validation, so the tie-break selected the baseline in both cases.
+Lower gamma, faster epsilon decay, a smaller learning rate, smaller replay capacity, and a batch of 32 all lowered the full-run training mean for both methods. The smaller batch had the largest drop for DQN (60.39 points), and faster decay had the largest drop for DDQN (34.30 points). Faster decay improved the last 10 exploratory training episodes for both methods. Every checkpoint averaged −500 in greedy validation, giving both baselines the tie-break.
 
 ### MountainCar-v0
 
@@ -88,16 +96,28 @@ All five changes lowered the full-run training mean for both methods. The smalle
 | Replay capacity 50,000 → 10,000 | −200.00 | −200.00 | −200.00 | −200.00 |
 | Learning batch size 64 → 32 | −199.44 | −200.00 | −200.00 | −200.00 |
 
-Lowering the discount and reducing the batch size yielded one and two DQN training episodes, respectively, that finished before the step limit. Faster epsilon decay, a smaller learning rate, and reduced replay capacity left the observed training mean at −200 for both methods. All five DDQN variants also scored −200 in training. Every configuration tied at −200 on greedy validation, so the baseline was selected for each method.
+Lower gamma and a smaller batch yielded one and two DQN training episodes before the step limit, respectively. Faster decay, a smaller learning rate, and reduced replay capacity yielded training means of −200 for both methods, as did all five DDQN variants. Every configuration averaged −200 in greedy validation, giving both baselines the tie-break.
 
-## Scope and artifacts
+## Experimental limitations
 
-The analysis uses one training run per configuration, and DQN and DDQN used different seeds. The 100 test episodes measure variability across starting states for a single saved checkpoint. They do not measure variation across independent training runs. The one-setting-at-a-time design estimates the effects of these changes around the particular baseline. The measured training times include runs of different lengths in environment steps, so the timing differences cannot be attributed solely to the target update.
+Each configuration used one training run. DQN and DDQN used different seeds. Each set of 100 tests varies the starting state for one saved checkpoint. Estimating variability across independently trained agents would require more training runs. The one-setting-at-a-time comparisons describe the observed outcomes around these baselines and seeds. Equal episode budgets produced different environment step and optimizer update counts, so total training times include different amounts of work.
 
-CartPole and Acrobot results came from completed W&B runs on Windows 11 with an Intel Core i7-1355U and PyTorch 2.15.0. The MountainCar sweep was completed on arm64 macOS with PyTorch 2.9.1, including a rerun of the original DQN baseline to keep MountainCar timing on one machine. All analyzed runs used Gymnasium 1.4.0. Compare wall-clock timings within an environment because the runs span two machines.
+CartPole and Acrobot ran on Windows 11 with an Intel Core i7-1355U and PyTorch 2.15.0. MountainCar ran on arm64 macOS with PyTorch 2.9.1, including a rerun of the original DQN baseline to keep its timing on one machine. All analyzed runs used Gymnasium 1.4.0. The wall-clock comparisons above are within each environment and machine.
 
-Weights & Biases tracked per-episode training returns, exploration, losses, validation summaries, and final tests. The [offline W&B chart bundle](results/wandb-charts.zip) contains 15 native charts and their data. The [setup instructions](README.md#weights--biases) show how to publish the charts to an authenticated W&B project from the saved data.
+## Evaluation videos
 
-The complete trial and test records are in [experiments.json](results/experiments.json), [trials.csv](results/trials.csv), and [test_episodes.csv](results/test_episodes.csv). The [recordings](videos/) show one greedy episode per environment and algorithm.
+Each recording is a separate greedy demonstration from the selected checkpoint. The CartPole clips show 140 steps for DQN and 14 for DDQN. Both Acrobot clips show 500 steps, and both MountainCar clips show 200 steps.
+
+| Environment | DQN recording | DDQN recording |
+| --- | --- | --- |
+| CartPole-v1 | [CartPole DQN MP4](https://raw.githubusercontent.com/YaYaCodess/assignment3-dqn/main/videos/CartPole-v1-DQN/CartPole-v1-DQN-episode-0.mp4) | [CartPole DDQN MP4](https://raw.githubusercontent.com/YaYaCodess/assignment3-dqn/main/videos/CartPole-v1-DDQN/CartPole-v1-DDQN-episode-0.mp4) |
+| Acrobot-v1 | [Acrobot DQN MP4](https://raw.githubusercontent.com/YaYaCodess/assignment3-dqn/main/videos/Acrobot-v1-DQN/Acrobot-v1-DQN-episode-0.mp4) | [Acrobot DDQN MP4](https://raw.githubusercontent.com/YaYaCodess/assignment3-dqn/main/videos/Acrobot-v1-DDQN/Acrobot-v1-DDQN-episode-0.mp4) |
+| MountainCar-v0 | [MountainCar DQN MP4](https://raw.githubusercontent.com/YaYaCodess/assignment3-dqn/main/videos/MountainCar-v0-DQN/MountainCar-v0-DQN-episode-0.mp4) | [MountainCar DDQN MP4](https://raw.githubusercontent.com/YaYaCodess/assignment3-dqn/main/videos/MountainCar-v0-DDQN/MountainCar-v0-DDQN-episode-0.mp4) |
+
+## Saved results
+
+Weights & Biases tracked per-episode training returns, exploration, losses, validation summaries, and final tests. The [offline W&B chart bundle](results/wandb-charts.zip) contains 15 native charts and their data. The [setup instructions](README.md#weights--biases) describe how to publish those charts from the saved data.
+
+The trial and test records are in [experiments.json](results/experiments.json), [evaluations.json](results/evaluations.json), [trials.csv](results/trials.csv), and [test_episodes.csv](results/test_episodes.csv). The recovered CartPole and Acrobot test records omit `terminated` and `truncated`, which appear as blank CSV cells. Returns, step counts and timings are available for all 600 final test episodes.
 
 To regenerate the report figures, install Matplotlib and run `python plot_report.py`.
