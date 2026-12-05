@@ -19,6 +19,15 @@ class ReplayBufferTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def test_greedy_evaluation_preserves_training_schedule(self) -> None:
+        agent = DDQNAgent(4, 2, AgentConfig())
+        state = np.zeros(4, dtype=np.float32)
+        agent.select_action(state)
+        steps, epsilon = agent.steps, agent.epsilon
+        agent.select_action(state, explore=False)
+        self.assertEqual(agent.steps, steps)
+        self.assertEqual(agent.epsilon, epsilon)
+
     def test_dqn_and_ddqn_select_actions_and_learn(self) -> None:
         config = AgentConfig(batch_size=2, replay_memory_size=4)
         for agent_type in (DQNAgent, DDQNAgent):

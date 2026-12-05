@@ -130,7 +130,8 @@ class DQNAgent:
             ).unsqueeze(0)
             with torch.no_grad():
                 action = int(self.online_network(state_tensor).argmax(dim=1).item())
-        self.steps += 1
+        if explore:
+            self.steps += 1
         return action
 
     def remember(
