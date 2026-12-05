@@ -16,10 +16,11 @@ import numpy as np
 import torch
 
 from dqn import AgentConfig
-from followup_experiment import MountainCarFeatures, potential
+from followup_experiment import MountainCarFeatures
 from run_experiments import create_agent, evaluate, run_metadata, set_seed
 
 EPISODES = 100
+MOUNTAIN_CAR_EXPLORATION_HOLD = 30
 SEEDS = {"CartPole-v1": 42, "Acrobot-v1": 7042, "MountainCar-v0": 8042}
 OUTPUT = Path("results/trained_100_episodes")
 
@@ -65,7 +66,7 @@ def agent_config(env_id: str) -> AgentConfig:
             target_update_interval=500,
         )
     return AgentConfig(
-        learning_rate=0.0005, epsilon_decay=0.9999, target_update_interval=500
+        epsilon_end=0.15, epsilon_decay=0.99993, target_update_interval=100
     )
 
 
@@ -82,7 +83,11 @@ def train(env_id: str, algorithm: str, output: Path, seed: int) -> None:
     )
     if env_id == "Acrobot-v1":
         validation_seed = seed + 45_000
+    mountain_car = env_id == "MountainCar-v0"
+    if mountain_car:
+        test_seed, video_seed = seed + 8_000_000, seed + 9_000_000
     set_seed(seed)
+    exploration_rng = np.random.default_rng(seed + 111_111)
     history, validations = [], []
     training_seconds = 0.0
     with tempfile.TemporaryDirectory(dir=output) as scratch:
@@ -96,18 +101,26 @@ def train(env_id: str, algorithm: str, output: Path, seed: int) -> None:
                 state, _ = env.reset(seed=seed + episode - 1)
                 episode_return = 0.0
                 episode_steps = 0
+                exploration_steps_left = 0
                 while True:
-                    action = agent.select_action(state)
+                    if mountain_car:
+                        # A sustained exploratory push builds momentum. Greedy
+                        # actions and Bellman updates still operate on single steps.
+                        if exploration_steps_left == 0:
+                            if exploration_rng.random() < agent.epsilon:
+                                action = int(
+                                    exploration_rng.integers(env.action_space.n)
+                                )
+                                exploration_steps_left = MOUNTAIN_CAR_EXPLORATION_HOLD
+                            else:
+                                action = agent.select_action(state, explore=False)
+                                exploration_steps_left = 1
+                        exploration_steps_left -= 1
+                        agent.steps += 1
+                    else:
+                        action = agent.select_action(state)
                     next_state, reward, terminated, truncated, _ = env.step(action)
-                    training_reward = reward
-                    if env_id == "MountainCar-v0":
-                        next_potential = 0.0 if terminated else potential(next_state)
-                        training_reward += 100 * int(terminated) + 25 * (
-                            config.gamma * next_potential - potential(state)
-                        )
-                    agent.remember(
-                        state, action, training_reward, next_state, terminated
-                    )
+                    agent.remember(state, action, reward, next_state, terminated)
                     agent.learn()
                     if agent.steps % config.target_update_interval == 0:
                         agent.update_target_network()
@@ -163,6 +176,10 @@ def train(env_id: str, algorithm: str, output: Path, seed: int) -> None:
             "algorithm": algorithm,
             "seed": seed,
             "training_episodes": EPISODES,
+            "exploratory_action_hold": (
+                MOUNTAIN_CAR_EXPLORATION_HOLD if mountain_car else 1
+            ),
+            "reward": "native Gymnasium",
             "training_seconds": training_seconds,
             "config": asdict(config),
             "episode_history": history,
