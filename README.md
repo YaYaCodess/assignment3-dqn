@@ -79,13 +79,13 @@ new experiment directly in W&B, authenticate first and run
 
 Run the agent unit tests with `python -m unittest -v`.
 
-## Paired follow-up and labeled recordings
+## Fixed-step training and labeled recordings
 
-The [follow-up results](REPORT.md#paired-follow-up) use a separate fixed-step
+The [fixed-step results](REPORT.md#fixed-step-training) use a separate fixed-step
 protocol. The six saved result files, weights and raw recordings are in
 `results/followup/` and `videos/followup/raw/`. To reproduce a run in a
 fresh output directory, copy the project with its original results and
-without those follow-up outputs, then run, for example,
+without those fixed-step outputs, then run, for example,
 `python followup_experiment.py MountainCar-v0 DDQN`.
 
 With FFmpeg and ffprobe on your PATH, rebuild the labeled recordings from

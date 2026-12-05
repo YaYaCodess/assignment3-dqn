@@ -115,16 +115,15 @@ def annotate(evaluation, trial, study, followup=None):
         model = trial["model_path"]
         config = AgentConfig(**trial["config"])
         seed = evaluation["seed"] + 200_000
-        subtitle = (
-            f"Original   /   {trial['variant'].replace('_', ' ')}   /   seed {seed}"
-        )
+        subtitle = f"100 episodes  ·  γ {config.gamma}  ·  LR {config.learning_rate:g}  ·  ε decay {config.epsilon_decay}  ·  seed {seed}"
         env = gym.make(env_id, render_mode="rgb_array")
     else:
         source = Path(followup["video_path"])
         model = followup["model_path"]
         config = AgentConfig(**followup["config"])
         seed = followup["video_seed"]
-        subtitle = f"Follow-up   /   checkpoint at {followup['best_step']:,} steps   /   seed {seed}"
+        reward_label = "shaped" if env_id == "MountainCar-v0" else "native"
+        subtitle = f"{followup['best_step']:,} steps  ·  LR {config.learning_rate:g}  ·  ε decay {config.epsilon_decay}  ·  {reward_label} reward  ·  seed {seed}"
         env = make_env(env_id, "rgb_array")
     dest = Path("videos/annotated") / study / f"{name}.mp4"
     dest.parent.mkdir(parents=True, exist_ok=True)
