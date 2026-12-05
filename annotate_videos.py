@@ -1,4 +1,4 @@
-"""Add verified checkpoint telemetry to the original RecordVideo frames (requires FFmpeg)."""
+"""Add verified checkpoint telemetry to Gymnasium RecordVideo frames (requires FFmpeg)."""
 
 import argparse
 from fractions import Fraction
@@ -126,6 +126,25 @@ def annotate(evaluation, trial, study, followup=None):
         subtitle = f"{followup['best_step']:,} steps  ·  LR {config.learning_rate:g}  ·  ε decay {config.epsilon_decay}  ·  {reward_label} reward  ·  seed {seed}"
         env = make_env(env_id, "rgb_array")
     dest = Path("videos/annotated") / study / f"{name}.mp4"
+    annotate_recording(
+        env_id,
+        name,
+        study,
+        subtitle,
+        env,
+        source,
+        model,
+        config,
+        seed,
+        dest,
+        followup["demo"] if followup is not None else None,
+    )
+
+
+def annotate_recording(
+    env_id, name, study, subtitle, env, source, model, config, seed, dest, demo
+):
+    algo = name.rsplit("-", 1)[1]
     dest.parent.mkdir(parents=True, exist_ok=True)
     probe = json.loads(
         subprocess.check_output(
@@ -194,7 +213,10 @@ def annotate(evaluation, trial, study, followup=None):
             str(staged),
         ]
         cap = env.spec.max_episode_steps
-        timeline = source_steps(count, float(Fraction(probe["r_frame_rate"])))
+        expected_steps = count - 1 if demo is None else demo["steps"]
+        timeline = source_steps(
+            expected_steps + 1, float(Fraction(probe["r_frame_rate"]))
+        )
         assert len(timeline) == count
         with env, subprocess.Popen(
             decoder, stdout=subprocess.PIPE
@@ -235,7 +257,7 @@ def annotate(evaluation, trial, study, followup=None):
                 )
                 enc.stdin.write(frame)
             assert not dec.stdout.read(1)
-            if not ended and step == count - 2:
+            if not ended and step == expected_steps - 1:
                 # A recording can end on the penultimate pose. Show the verified final
                 # transition from the checkpoint replay during the closing hold.
                 choice = agent.select_action(state, explore=False)
@@ -256,12 +278,10 @@ def annotate(evaluation, trial, study, followup=None):
                     observation_text(env_id, env.unwrapped.state),
                     status,
                 )
-            assert ended and step == count - 1
-            if followup is not None:
-                assert (
-                    followup["demo"]["steps"] == count - 1
-                    and followup["demo"]["reward"] == total
-                )
+            assert ended and step == expected_steps
+            if demo is not None:
+                assert (demo["steps"], demo["reward"]) == (step, total)
+                assert (demo["terminated"], demo["truncated"]) == (term, trunc)
             for _ in range(round(2 * float(fps))):
                 enc.stdin.write(frame)
             enc.stdin.close()
@@ -271,7 +291,7 @@ def annotate(evaluation, trial, study, followup=None):
                 name,
                 study,
                 "steps",
-                count - 1,
+                step,
                 "return",
                 total,
                 "end",
@@ -280,11 +300,42 @@ def annotate(evaluation, trial, study, followup=None):
             )
 
 
+def annotate_100_episodes():
+    from train_100_episodes import OUTPUT, SEEDS, make_env as make_budget_env
+
+    for env_id, seed in SEEDS.items():
+        for algo in ("DQN", "DDQN"):
+            name = f"{env_id}-{algo}"
+            directory = OUTPUT / f"{name}-seed{seed}"
+            run = json.loads((directory / "result.json").read_text())
+            config = AgentConfig(**run["config"])
+            subtitle = (
+                f"Episode 100 · γ {config.gamma} · LR {config.learning_rate:g} "
+                f"· ε decay {config.epsilon_decay} · seed {run['video_seed']}"
+            )
+            annotate_recording(
+                env_id,
+                name,
+                "episode 100",
+                subtitle,
+                make_budget_env(env_id, "rgb_array"),
+                directory / run["video_file"],
+                directory / run["checkpoint_file"],
+                config,
+                run["video_seed"],
+                Path("videos/annotated/trained_100_episodes") / f"{name}.mp4",
+                run["demo"],
+            )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("original", "followup"))
+    parser.add_argument("study", choices=("original", "followup", "episode100"))
     args = parser.parse_args()
     torch.set_num_threads(1)
+    if args.study == "episode100":
+        annotate_100_episodes()
+        raise SystemExit
     data = json.loads(Path("results/experiments.json").read_text())
     for e in data["evaluations"]:
         t = next(

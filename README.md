@@ -80,3 +80,19 @@ new experiment directly in W&B, authenticate first and run
 Run the agent unit tests with `python -m unittest -v`.
 
 Rebuild the six labeled assignment videos with `python annotate_videos.py original` using FFmpeg and ffprobe.
+
+
+## Reproduce the matched 100-episode training
+
+```sh
+python train_100_episodes.py MountainCar-v0 DDQN --output reproduced
+```
+
+Choose `CartPole-v1`, `Acrobot-v1`, or `MountainCar-v0` and either `DQN` or
+`DDQN`. The runner saves the episode-100 weights, 100 greedy test episodes
+and one Gymnasium recording in a new run directory. With the published
+results present, rebuild their labeled videos using FFmpeg and ffprobe.
+
+```sh
+python annotate_videos.py episode100
+```

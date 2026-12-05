@@ -4,9 +4,58 @@
 
 View the training configurations, test charts, and evaluation videos together. [Weights & Biases experiment report](https://forge.coreweave.com/wandb/yahia182004-cairo-university/assignment3-dqn-wandb/reports/Assignment-3-DQN-and-Double-DQN--VmlldzoxODM3ODMxMA?accessToken=z6gixnl8ucucyajs0f2k30p53ntih8rgcj17bm1c76risoc20frezmm7lspazrzj)
 
-Across 36 training runs and 600 held-out test episodes, the selected DQN checkpoint balanced the pole longer than the selected DDQN checkpoint. Both Acrobot and both MountainCar checkpoints reached the step limit in every final test.
+The matched comparison uses weights saved after exactly 100 training episodes. DDQN met the objective in 3 of 3 fixed-seed recordings. The report below includes all 100 held-out tests per checkpoint and the original 36-run hyperparameter sweep.
 
-## Experimental design
+## Matched 100-episode training
+
+### Episode-100 results
+
+Each row evaluates one saved checkpoint across 100 starting states. Return, steps and wall-clock duration are mean ± population standard deviation. CartPole rewards longer balance. Acrobot and MountainCar reward reaching the goal sooner.
+
+| Environment | Method | Training steps | Training time (s) | Test return | Test steps | Test time (ms) | Objective met | Recorded episode |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| CartPole-v1 | DQN | 12,502 | 9.38 | 64.23 ± 8.20 | 64.23 ± 8.20 | 3.21 ± 1.00 | 0/100 | [balance lost in 62 steps](videos/annotated/trained_100_episodes/CartPole-v1-DQN.mp4) |
+| CartPole-v1 | DDQN | 18,493 | 23.00 | 500.00 ± 0.00 | 500.00 ± 0.00 | 23.38 ± 6.29 | 100/100 | [balanced in 500 steps](videos/annotated/trained_100_episodes/CartPole-v1-DDQN.mp4) |
+| Acrobot-v1 | DQN | 23,178 | 14.37 | −409.17 ± 123.51 | 409.55 ± 123.05 | 27.37 ± 10.24 | 38/100 | [goal reached in 247 steps](videos/annotated/trained_100_episodes/Acrobot-v1-DQN.mp4) |
+| Acrobot-v1 | DDQN | 22,816 | 27.86 | −135.32 ± 67.46 | 136.30 ± 67.36 | 11.46 ± 5.54 | 98/100 | [goal reached in 105 steps](videos/annotated/trained_100_episodes/Acrobot-v1-DDQN.mp4) |
+| MountainCar-v0 | DQN | 17,455 | 13.92 | −140.40 ± 15.95 | 140.40 ± 15.95 | 5.80 ± 0.73 | 100/100 | [goal reached in 158 steps](videos/annotated/trained_100_episodes/MountainCar-v0-DQN.mp4) |
+| MountainCar-v0 | DDQN | 17,481 | 22.13 | −136.02 ± 19.86 | 136.02 ± 19.86 | 7.39 ± 5.84 | 97/100 | [goal reached in 148 steps](videos/annotated/trained_100_episodes/MountainCar-v0-DDQN.mp4) |
+
+**CartPole-v1.** DQN balanced to 500 steps in 0/100 tests and DDQN in 100/100. Their mean episode lengths were 64.23 and 500.00 steps, respectively.
+
+**Acrobot-v1.** DQN reached the goal in 38/100 tests and DDQN in 98/100. Their mean episode lengths were 409.55 and 136.30 steps, respectively.
+
+**MountainCar-v0.** DQN reached the goal in 100/100 tests and DDQN in 97/100. Their mean episode lengths were 140.40 and 136.02 steps, respectively.
+
+DDQN’s target separates action selection from evaluation. The scores compare these particular runs and seeds. They cannot attribute differences to overestimation because we did not measure estimation bias. Equal episode budgets also produce different transition counts and training durations.
+
+### Matched training protocol
+
+Both methods trained from random initialization for exactly 100 episodes per environment. Within each environment they used the same network architecture, learning settings, pseudorandom seed and reset sequence. The target calculation was the only algorithmic difference. Greedy validation ran every five episodes on the same ten starts without updating the networks. The test and recorded demonstration always used the weights saved after episode 100.
+
+The 100 greedy test starts and the one recording start were set independently of training and validation. Training seeds were 42 for CartPole, 7042 for Acrobot and 8042 for MountainCar. Each training reset uses the initial seed plus the zero-based episode index. Validation starts at seed +1,000,000 for CartPole and MountainCar and +45,000 for Acrobot. Test starts at seed +4,000,000 and the recording uses seed +5,000,000. Timing excludes validation, file writes and video recording. These runs were on arm64 macOS. Runs for different environments overlapped, so timing includes variable system load.
+
+| Environment | Discount | Epsilon start → floor, decay per step | Learning rate | Replay | Batch | Target refresh |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| CartPole-v1 | 0.99 | 0.30 → 0.02, 0.997 | 0.001 | 50,000 | 64 | 100 steps |
+| Acrobot-v1 | 0.99 | 1.00 → 0.05, 0.9999 | 0.0005 | 50,000 | 64 | 500 steps |
+| MountainCar-v0 | 0.99 | 1.00 → 0.05, 0.9999 | 0.0005 | 50,000 | 64 | 500 steps |
+
+- **CartPole** used native rewards. Divide the four observation components by `[2.4, 3.0, 0.21, 3.5]` to put positions, angles and velocities on comparable numerical scales. A successful test balanced to 500 steps without a failure termination.
+- **Acrobot** used native rewards and observations. A goal terminates the episode when the tip passes the target height.
+- **MountainCar** used scaled position and velocity `((x + 0.3)/0.9, v/0.07)`. Training used `r + 100 × goal + 25 × (γ Φ(next) − Φ(current))`, where `Φ(x,v) = 1 + sin(3x) + 600v²` and the terminal potential is zero. This gives a signal for building momentum before reaching the flag. Test returns and video labels use native Gymnasium rewards. The flag position and time limit match the original environment.
+
+Exploratory pilots compared CartPole with and without a termination penalty and compared Acrobot settings with different target refresh intervals and with and without shaping. We used native rewards for both. Some Acrobot pilots reached the goal at intermediate checkpoints and timed out at episode 100. The final protocol tests episode-100 weights and uses the same settings for both algorithms. The MountainCar settings reuse the training signal from earlier development runs. Both reported agents started with fresh weights and trained for 100 episodes. See the saved configuration, validation histories and raw recordings for each reported run.
+
+- [Episode lengths and measured durations for CartPole-v1](results/trained_100_episodes/figures/CartPole-v1-test-episodes.png)
+
+- [Episode lengths and measured durations for Acrobot-v1](results/trained_100_episodes/figures/Acrobot-v1-test-episodes.png)
+
+- [Episode lengths and measured durations for MountainCar-v0](results/trained_100_episodes/figures/MountainCar-v0-test-episodes.png)
+
+[Saved configurations, checkpoints and native MP4 recordings](results/trained_100_episodes/) · [Training runner](train_100_episodes.py)
+
+## Original hyperparameter sweep
 
 We trained DQN and Double DQN (DDQN) on three Gymnasium environments using PyTorch. Both agents use a Q-network with two 128-unit ReLU layers, Adam, Huber loss, experience replay, and a target network refreshed every 1,000 training steps. DQN uses the maximum target-network value in its update. DDQN chooses the action with the online network and evaluates it with the target network. This separation is intended to reduce the overestimation bias associated with the maximization step. [Van Hasselt et al., 2016](https://arxiv.org/abs/1509.06461)
 
@@ -14,7 +63,7 @@ Each environment and algorithm had a baseline and five configurations that each 
 
 Training time covers the selected trial through its last training episode. The test timer starts after each reset and covers the model and environment steps in an unrendered evaluation. The test figures show both episode length in steps and wall-clock duration. System load can affect duration even when the episode length is fixed.
 
-## Final test results
+### Original sweep test results
 
 All test metrics are mean ± population standard deviation over 100 episodes per checkpoint. Higher return is better in each environment.
 
@@ -106,7 +155,7 @@ Each configuration used one training run. DQN and DDQN used different seeds. Eac
 
 CartPole and Acrobot ran on Windows 11 with an Intel Core i7-1355U and PyTorch 2.15.0. MountainCar ran on arm64 macOS with PyTorch 2.9.1, including a rerun of the original DQN baseline to keep its timing on one machine. All analyzed runs used Gymnasium 1.4.0. The wall-clock comparisons above are within each environment and machine.
 
-## Evaluation videos
+## Original sweep evaluation videos
 
 Each recording comes from exactly 100 training episodes and shows a separate greedy demonstration from the selected checkpoint. The CartPole clips show 140 steps for DQN and 14 for DDQN. Both Acrobot clips show 500 steps, and both MountainCar clips show 200 steps.
 

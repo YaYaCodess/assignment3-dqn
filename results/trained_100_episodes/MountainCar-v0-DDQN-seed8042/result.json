@@ -1,0 +1,2202 @@
+{
+  "environment": "MountainCar-v0",
+  "algorithm": "DDQN",
+  "seed": 8042,
+  "training_episodes": 100,
+  "training_seconds": 22.130059625994363,
+  "config": {
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay": 0.9999,
+    "learning_rate": 0.0005,
+    "replay_memory_size": 50000,
+    "batch_size": 64,
+    "target_update_interval": 500
+  },
+  "episode_history": [
+    {
+      "episode": 1,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.9801976930432228,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 200
+    },
+    {
+      "episode": 2,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.9607875174472561,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 400
+    },
+    {
+      "episode": 3,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.9417617081065256,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 600
+    },
+    {
+      "episode": 4,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.9231126536824614,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 800
+    },
+    {
+      "episode": 5,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.9048328935585562,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 1000
+    },
+    {
+      "episode": 6,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.8869151148557208,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 1200
+    },
+    {
+      "episode": 7,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.8693521495067426,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 1400
+    },
+    {
+      "episode": 8,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.8521369713886761,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 1600
+    },
+    {
+      "episode": 9,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.835262693512019,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 1800
+    },
+    {
+      "episode": 10,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.8187225652655495,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 2000
+    },
+    {
+      "episode": 11,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.8025099697157211,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 2200
+    },
+    {
+      "episode": 12,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.7866184209595365,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 2400
+    },
+    {
+      "episode": 13,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.7710415615298404,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 2600
+    },
+    {
+      "episode": 14,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.7557731598519937,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 2800
+    },
+    {
+      "episode": 15,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.7408071077509111,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 3000
+    },
+    {
+      "episode": 16,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.7261374180074652,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 3200
+    },
+    {
+      "episode": 17,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.7117582219632798,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 3400
+    },
+    {
+      "episode": 18,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.697663767172953,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 3600
+    },
+    {
+      "episode": 19,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.6838484151027727,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 3800
+    },
+    {
+      "episode": 20,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.670306638875002,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 4000
+    },
+    {
+      "episode": 21,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.6570330210568337,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 4200
+    },
+    {
+      "episode": 22,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.6440222514931276,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 4400
+    },
+    {
+      "episode": 23,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.6312691251820659,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 4600
+    },
+    {
+      "episode": 24,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.6187685401928745,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 4800
+    },
+    {
+      "episode": 25,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.6065154956247782,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 5000
+    },
+    {
+      "episode": 26,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5945050896063746,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 5200
+    },
+    {
+      "episode": 27,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5827325173346228,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 5400
+    },
+    {
+      "episode": 28,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5711930691526672,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 5600
+    },
+    {
+      "episode": 29,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5598821286657224,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 5800
+    },
+    {
+      "episode": 30,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.54879517089427,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 6000
+    },
+    {
+      "episode": 31,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5379277604638246,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 6200
+    },
+    {
+      "episode": 32,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5272755498305484,
+      "train/mean_return_last_10": -200.0,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 6400
+    },
+    {
+      "episode": 33,
+      "train/episode_return": -194.0,
+      "train/episode_steps": 194,
+      "train/epsilon": 0.517144486672673,
+      "train/mean_return_last_10": -199.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 6594
+    },
+    {
+      "episode": 34,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.5069038328065758,
+      "train/mean_return_last_10": -199.4,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 6794
+    },
+    {
+      "episode": 35,
+      "train/episode_return": -191.0,
+      "train/episode_steps": 191,
+      "train/epsilon": 0.49731337055422653,
+      "train/mean_return_last_10": -198.5,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 6985
+    },
+    {
+      "episode": 36,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.4874654185368023,
+      "train/mean_return_last_10": -198.5,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 7185
+    },
+    {
+      "episode": 37,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.47781247868812265,
+      "train/mean_return_last_10": -198.5,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 7385
+    },
+    {
+      "episode": 38,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.46835068931736196,
+      "train/mean_return_last_10": -198.5,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 7585
+    },
+    {
+      "episode": 39,
+      "train/episode_return": -188.0,
+      "train/episode_steps": 188,
+      "train/epsilon": 0.4596275149689795,
+      "train/mean_return_last_10": -197.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 7773
+    },
+    {
+      "episode": 40,
+      "train/episode_return": -194.0,
+      "train/episode_steps": 194,
+      "train/epsilon": 0.4507962399653415,
+      "train/mean_return_last_10": -196.7,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 7967
+    },
+    {
+      "episode": 41,
+      "train/episode_return": -159.0,
+      "train/episode_steps": 159,
+      "train/epsilon": 0.44368490908276276,
+      "train/mean_return_last_10": -192.6,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 8126
+    },
+    {
+      "episode": 42,
+      "train/episode_return": -161.0,
+      "train/episode_steps": 161,
+      "train/epsilon": 0.43659842697837214,
+      "train/mean_return_last_10": -188.7,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 8287
+    },
+    {
+      "episode": 43,
+      "train/episode_return": -191.0,
+      "train/episode_steps": 191,
+      "train/epsilon": 0.42833812105370006,
+      "train/mean_return_last_10": -188.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 8478
+    },
+    {
+      "episode": 44,
+      "train/episode_return": -149.0,
+      "train/episode_steps": 149,
+      "train/epsilon": 0.4220028810335171,
+      "train/mean_return_last_10": -183.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 8627
+    },
+    {
+      "episode": 45,
+      "train/episode_return": -156.0,
+      "train/episode_steps": 156,
+      "train/epsilon": 0.4154703953330267,
+      "train/mean_return_last_10": -179.8,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 8783
+    },
+    {
+      "episode": 46,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.40724312303318855,
+      "train/mean_return_last_10": -179.8,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 8983
+    },
+    {
+      "episode": 47,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.3991787697048488,
+      "train/mean_return_last_10": -179.8,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 9183
+    },
+    {
+      "episode": 48,
+      "train/episode_return": -198.0,
+      "train/episode_steps": 198,
+      "train/epsilon": 0.3913523757381486,
+      "train/mean_return_last_10": -179.6,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 9381
+    },
+    {
+      "episode": 49,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.38360269586551776,
+      "train/mean_return_last_10": -180.8,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 9581
+    },
+    {
+      "episode": 50,
+      "train/episode_return": -189.0,
+      "train/episode_steps": 189,
+      "train/epsilon": 0.37642033292967797,
+      "train/mean_return_last_10": -180.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 9770
+    },
+    {
+      "episode": 51,
+      "train/episode_return": -179.0,
+      "train/episode_steps": 179,
+      "train/epsilon": 0.3697420242364134,
+      "train/mean_return_last_10": -182.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 9949
+    },
+    {
+      "episode": 52,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.3624202791776638,
+      "train/mean_return_last_10": -186.2,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 10149
+    },
+    {
+      "episode": 53,
+      "train/episode_return": -198.0,
+      "train/episode_steps": 198,
+      "train/epsilon": 0.355314580925066,
+      "train/mean_return_last_10": -186.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 10347
+    },
+    {
+      "episode": 54,
+      "train/episode_return": -190.0,
+      "train/episode_steps": 190,
+      "train/epsilon": 0.3486270026897356,
+      "train/mean_return_last_10": -191.0,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 10537
+    },
+    {
+      "episode": 55,
+      "train/episode_return": -155.0,
+      "train/episode_steps": 155,
+      "train/epsilon": 0.34326468138073535,
+      "train/mean_return_last_10": -190.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 10692
+    },
+    {
+      "episode": 56,
+      "train/episode_return": -150.0,
+      "train/episode_steps": 150,
+      "train/epsilon": 0.33815388243978817,
+      "train/mean_return_last_10": -185.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 10842
+    },
+    {
+      "episode": 57,
+      "train/episode_return": -174.0,
+      "train/episode_steps": 174,
+      "train/epsilon": 0.3323206098683019,
+      "train/mean_return_last_10": -183.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11016
+    },
+    {
+      "episode": 58,
+      "train/episode_return": -149.0,
+      "train/episode_steps": 149,
+      "train/epsilon": 0.32740549556096404,
+      "train/mean_return_last_10": -178.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11165
+    },
+    {
+      "episode": 59,
+      "train/episode_return": -142.0,
+      "train/episode_steps": 142,
+      "train/epsilon": 0.32278896166092297,
+      "train/mean_return_last_10": -172.6,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11307
+    },
+    {
+      "episode": 60,
+      "train/episode_return": -177.0,
+      "train/episode_steps": 177,
+      "train/epsilon": 0.3171255826335357,
+      "train/mean_return_last_10": -171.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11484
+    },
+    {
+      "episode": 61,
+      "train/episode_return": -151.0,
+      "train/episode_steps": 151,
+      "train/epsilon": 0.31237272309084363,
+      "train/mean_return_last_10": -168.6,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11635
+    },
+    {
+      "episode": 62,
+      "train/episode_return": -183.0,
+      "train/episode_steps": 183,
+      "train/epsilon": 0.306708009244586,
+      "train/mean_return_last_10": -166.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11818
+    },
+    {
+      "episode": 63,
+      "train/episode_return": -112.0,
+      "train/episode_steps": 112,
+      "train/epsilon": 0.30329187479609226,
+      "train/mean_return_last_10": -158.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 11930
+    },
+    {
+      "episode": 64,
+      "train/episode_return": -149.0,
+      "train/episode_steps": 149,
+      "train/epsilon": 0.29880610355939297,
+      "train/mean_return_last_10": -154.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 12079
+    },
+    {
+      "episode": 65,
+      "train/episode_return": -145.0,
+      "train/episode_steps": 145,
+      "train/epsilon": 0.29450446224351673,
+      "train/mean_return_last_10": -153.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 12224
+    },
+    {
+      "episode": 66,
+      "train/episode_return": -147.0,
+      "train/episode_steps": 147,
+      "train/epsilon": 0.29020669772155194,
+      "train/mean_return_last_10": -152.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 12371
+    },
+    {
+      "episode": 67,
+      "train/episode_return": -192.0,
+      "train/episode_steps": 192,
+      "train/epsilon": 0.28468760600056836,
+      "train/mean_return_last_10": -154.7,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 12563
+    },
+    {
+      "episode": 68,
+      "train/episode_return": -176.0,
+      "train/episode_steps": 176,
+      "train/epsilon": 0.2797206928393147,
+      "train/mean_return_last_10": -157.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 12739
+    },
+    {
+      "episode": 69,
+      "train/episode_return": -153.0,
+      "train/episode_steps": 153,
+      "train/epsilon": 0.2754733290593306,
+      "train/mean_return_last_10": -158.5,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 12892
+    },
+    {
+      "episode": 70,
+      "train/episode_return": -114.0,
+      "train/episode_steps": 114,
+      "train/epsilon": 0.27235061028717694,
+      "train/mean_return_last_10": -152.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 13006
+    },
+    {
+      "episode": 71,
+      "train/episode_return": -174.0,
+      "train/episode_steps": 174,
+      "train/epsilon": 0.2676524671419519,
+      "train/mean_return_last_10": -154.5,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 13180
+    },
+    {
+      "episode": 72,
+      "train/episode_return": -150.0,
+      "train/episode_steps": 150,
+      "train/epsilon": 0.26366744328191266,
+      "train/mean_return_last_10": -151.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 13330
+    },
+    {
+      "episode": 73,
+      "train/episode_return": -184.0,
+      "train/episode_steps": 184,
+      "train/epsilon": 0.2588600852848035,
+      "train/mean_return_last_10": -158.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 13514
+    },
+    {
+      "episode": 74,
+      "train/episode_return": -186.0,
+      "train/episode_steps": 186,
+      "train/epsilon": 0.25408955266183303,
+      "train/mean_return_last_10": -162.1,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 13700
+    },
+    {
+      "episode": 75,
+      "train/episode_return": -144.0,
+      "train/episode_steps": 144,
+      "train/epsilon": 0.25045670077010407,
+      "train/mean_return_last_10": -162.0,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 13844
+    },
+    {
+      "episode": 76,
+      "train/episode_return": -172.0,
+      "train/episode_steps": 172,
+      "train/epsilon": 0.24618546984255563,
+      "train/mean_return_last_10": -164.5,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14016
+    },
+    {
+      "episode": 77,
+      "train/episode_return": -111.0,
+      "train/episode_steps": 111,
+      "train/epsilon": 0.2434677862897331,
+      "train/mean_return_last_10": -156.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14127
+    },
+    {
+      "episode": 78,
+      "train/episode_return": -144.0,
+      "train/episode_steps": 144,
+      "train/epsilon": 0.23998679937495476,
+      "train/mean_return_last_10": -153.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14271
+    },
+    {
+      "episode": 79,
+      "train/episode_return": -140.0,
+      "train/episode_steps": 140,
+      "train/epsilon": 0.2366502278528854,
+      "train/mean_return_last_10": -151.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14411
+    },
+    {
+      "episode": 80,
+      "train/episode_return": -114.0,
+      "train/episode_steps": 114,
+      "train/epsilon": 0.23396760114824539,
+      "train/mean_return_last_10": -151.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14525
+    },
+    {
+      "episode": 81,
+      "train/episode_return": -147.0,
+      "train/episode_steps": 147,
+      "train/epsilon": 0.23055326355945635,
+      "train/mean_return_last_10": -149.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14672
+    },
+    {
+      "episode": 82,
+      "train/episode_return": -145.0,
+      "train/episode_steps": 145,
+      "train/epsilon": 0.22723419667218867,
+      "train/mean_return_last_10": -148.7,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14817
+    },
+    {
+      "episode": 83,
+      "train/episode_return": -152.0,
+      "train/episode_steps": 152,
+      "train/epsilon": 0.22380618437645722,
+      "train/mean_return_last_10": -145.5,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 14969
+    },
+    {
+      "episode": 84,
+      "train/episode_return": -189.0,
+      "train/episode_steps": 189,
+      "train/epsilon": 0.21961576220059031,
+      "train/mean_return_last_10": -145.8,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15158
+    },
+    {
+      "episode": 85,
+      "train/episode_return": -116.0,
+      "train/episode_steps": 116,
+      "train/epsilon": 0.2170828122234901,
+      "train/mean_return_last_10": -143.0,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15274
+    },
+    {
+      "episode": 86,
+      "train/episode_return": -149.0,
+      "train/episode_steps": 149,
+      "train/epsilon": 0.21387209701488577,
+      "train/mean_return_last_10": -140.7,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15423
+    },
+    {
+      "episode": 87,
+      "train/episode_return": -146.0,
+      "train/episode_steps": 146,
+      "train/epsilon": 0.21077209448317635,
+      "train/mean_return_last_10": -144.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15569
+    },
+    {
+      "episode": 88,
+      "train/episode_return": -144.0,
+      "train/episode_steps": 144,
+      "train/epsilon": 0.2077585750600226,
+      "train/mean_return_last_10": -144.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15713
+    },
+    {
+      "episode": 89,
+      "train/episode_return": -117.0,
+      "train/episode_steps": 117,
+      "train/epsilon": 0.20534184433816466,
+      "train/mean_return_last_10": -141.9,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15830
+    },
+    {
+      "episode": 90,
+      "train/episode_return": -119.0,
+      "train/episode_steps": 119,
+      "train/epsilon": 0.2029126373776158,
+      "train/mean_return_last_10": -142.4,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 15949
+    },
+    {
+      "episode": 91,
+      "train/episode_return": -121.0,
+      "train/episode_steps": 121,
+      "train/epsilon": 0.20047206766001924,
+      "train/mean_return_last_10": -139.8,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 16070
+    },
+    {
+      "episode": 92,
+      "train/episode_return": -119.0,
+      "train/episode_steps": 119,
+      "train/epsilon": 0.19810047046449902,
+      "train/mean_return_last_10": -137.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 16189
+    },
+    {
+      "episode": 93,
+      "train/episode_return": -145.0,
+      "train/episode_steps": 145,
+      "train/epsilon": 0.19524859709814651,
+      "train/mean_return_last_10": -136.5,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 16334
+    },
+    {
+      "episode": 94,
+      "train/episode_return": -117.0,
+      "train/episode_steps": 117,
+      "train/epsilon": 0.19297738743630496,
+      "train/mean_return_last_10": -129.3,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 16451
+    },
+    {
+      "episode": 95,
+      "train/episode_return": -144.0,
+      "train/episode_steps": 144,
+      "train/epsilon": 0.19021828829324838,
+      "train/mean_return_last_10": -132.1,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 16595
+    },
+    {
+      "episode": 96,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.18645152735967277,
+      "train/mean_return_last_10": -137.2,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 16795
+    },
+    {
+      "episode": 97,
+      "train/episode_return": -192.0,
+      "train/episode_steps": 192,
+      "train/epsilon": 0.1829056302832281,
+      "train/mean_return_last_10": -141.8,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 16987
+    },
+    {
+      "episode": 98,
+      "train/episode_return": -148.0,
+      "train/episode_steps": 148,
+      "train/epsilon": 0.18021842694998827,
+      "train/mean_return_last_10": -142.2,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 17135
+    },
+    {
+      "episode": 99,
+      "train/episode_return": -146.0,
+      "train/episode_steps": 146,
+      "train/epsilon": 0.17760622279805174,
+      "train/mean_return_last_10": -145.1,
+      "terminated": true,
+      "truncated": false,
+      "end_step": 17281
+    },
+    {
+      "episode": 100,
+      "train/episode_return": -200.0,
+      "train/episode_steps": 200,
+      "train/epsilon": 0.17408920985677098,
+      "train/mean_return_last_10": -153.2,
+      "terminated": false,
+      "truncated": true,
+      "end_step": 17481
+    }
+  ],
+  "validations": [
+    {
+      "episode": 5,
+      "steps": 1000,
+      "mean_return": -119.4,
+      "returns": [
+        -118.0,
+        -116.0,
+        -122.0,
+        -115.0,
+        -124.0,
+        -114.0,
+        -123.0,
+        -123.0,
+        -121.0,
+        -118.0
+      ]
+    },
+    {
+      "episode": 10,
+      "steps": 2000,
+      "mean_return": -141.5,
+      "returns": [
+        -157.0,
+        -154.0,
+        -161.0,
+        -154.0,
+        -120.0,
+        -153.0,
+        -97.0,
+        -101.0,
+        -161.0,
+        -157.0
+      ]
+    },
+    {
+      "episode": 15,
+      "steps": 3000,
+      "mean_return": -131.6,
+      "returns": [
+        -154.0,
+        -152.0,
+        -159.0,
+        -113.0,
+        -118.0,
+        -112.0,
+        -95.0,
+        -100.0,
+        -159.0,
+        -154.0
+      ]
+    },
+    {
+      "episode": 20,
+      "steps": 4000,
+      "mean_return": -131.1,
+      "returns": [
+        -152.0,
+        -112.0,
+        -154.0,
+        -112.0,
+        -169.0,
+        -111.0,
+        -95.0,
+        -100.0,
+        -154.0,
+        -152.0
+      ]
+    },
+    {
+      "episode": 25,
+      "steps": 5000,
+      "mean_return": -135.9,
+      "returns": [
+        -148.0,
+        -112.0,
+        -151.0,
+        -111.0,
+        -158.0,
+        -111.0,
+        -96.0,
+        -173.0,
+        -150.0,
+        -149.0
+      ]
+    },
+    {
+      "episode": 30,
+      "steps": 6000,
+      "mean_return": -128.1,
+      "returns": [
+        -145.0,
+        -111.0,
+        -148.0,
+        -111.0,
+        -155.0,
+        -110.0,
+        -99.0,
+        -108.0,
+        -148.0,
+        -146.0
+      ]
+    },
+    {
+      "episode": 35,
+      "steps": 6985,
+      "mean_return": -126.3,
+      "returns": [
+        -112.0,
+        -110.0,
+        -144.0,
+        -110.0,
+        -151.0,
+        -109.0,
+        -109.0,
+        -162.0,
+        -144.0,
+        -112.0
+      ]
+    },
+    {
+      "episode": 40,
+      "steps": 7967,
+      "mean_return": -129.2,
+      "returns": [
+        -109.0,
+        -111.0,
+        -142.0,
+        -110.0,
+        -148.0,
+        -109.0,
+        -158.0,
+        -155.0,
+        -141.0,
+        -109.0
+      ]
+    },
+    {
+      "episode": 45,
+      "steps": 8783,
+      "mean_return": -126.1,
+      "returns": [
+        -107.0,
+        -111.0,
+        -138.0,
+        -111.0,
+        -144.0,
+        -109.0,
+        -150.0,
+        -146.0,
+        -138.0,
+        -107.0
+      ]
+    },
+    {
+      "episode": 50,
+      "steps": 9770,
+      "mean_return": -124.2,
+      "returns": [
+        -106.0,
+        -109.0,
+        -137.0,
+        -110.0,
+        -141.0,
+        -109.0,
+        -145.0,
+        -143.0,
+        -136.0,
+        -106.0
+      ]
+    },
+    {
+      "episode": 55,
+      "steps": 10692,
+      "mean_return": -122.6,
+      "returns": [
+        -105.0,
+        -107.0,
+        -135.0,
+        -108.0,
+        -139.0,
+        -110.0,
+        -142.0,
+        -141.0,
+        -134.0,
+        -105.0
+      ]
+    },
+    {
+      "episode": 60,
+      "steps": 11484,
+      "mean_return": -122.0,
+      "returns": [
+        -105.0,
+        -108.0,
+        -133.0,
+        -108.0,
+        -138.0,
+        -110.0,
+        -140.0,
+        -140.0,
+        -133.0,
+        -105.0
+      ]
+    },
+    {
+      "episode": 65,
+      "steps": 12224,
+      "mean_return": -122.0,
+      "returns": [
+        -105.0,
+        -107.0,
+        -135.0,
+        -108.0,
+        -137.0,
+        -110.0,
+        -140.0,
+        -139.0,
+        -134.0,
+        -105.0
+      ]
+    },
+    {
+      "episode": 70,
+      "steps": 13006,
+      "mean_return": -122.0,
+      "returns": [
+        -106.0,
+        -108.0,
+        -133.0,
+        -109.0,
+        -137.0,
+        -111.0,
+        -140.0,
+        -138.0,
+        -132.0,
+        -106.0
+      ]
+    },
+    {
+      "episode": 75,
+      "steps": 13844,
+      "mean_return": -122.8,
+      "returns": [
+        -108.0,
+        -110.0,
+        -134.0,
+        -111.0,
+        -137.0,
+        -109.0,
+        -139.0,
+        -138.0,
+        -134.0,
+        -108.0
+      ]
+    },
+    {
+      "episode": 80,
+      "steps": 14525,
+      "mean_return": -121.5,
+      "returns": [
+        -109.0,
+        -111.0,
+        -136.0,
+        -112.0,
+        -139.0,
+        -109.0,
+        -141.0,
+        -141.0,
+        -108.0,
+        -109.0
+      ]
+    },
+    {
+      "episode": 85,
+      "steps": 15274,
+      "mean_return": -123.0,
+      "returns": [
+        -108.0,
+        -110.0,
+        -134.0,
+        -110.0,
+        -137.0,
+        -112.0,
+        -139.0,
+        -138.0,
+        -134.0,
+        -108.0
+      ]
+    },
+    {
+      "episode": 90,
+      "steps": 15949,
+      "mean_return": -121.1,
+      "returns": [
+        -112.0,
+        -114.0,
+        -111.0,
+        -112.0,
+        -142.0,
+        -110.0,
+        -144.0,
+        -143.0,
+        -111.0,
+        -112.0
+      ]
+    },
+    {
+      "episode": 95,
+      "steps": 16595,
+      "mean_return": -123.1,
+      "returns": [
+        -115.0,
+        -112.0,
+        -114.0,
+        -112.0,
+        -145.0,
+        -111.0,
+        -147.0,
+        -146.0,
+        -114.0,
+        -115.0
+      ]
+    },
+    {
+      "episode": 100,
+      "steps": 17481,
+      "mean_return": -127.4,
+      "returns": [
+        -140.0,
+        -113.0,
+        -113.0,
+        -112.0,
+        -143.0,
+        -111.0,
+        -145.0,
+        -144.0,
+        -113.0,
+        -140.0
+      ]
+    }
+  ],
+  "validation_seed": 1008042,
+  "checkpoint": {
+    "episode": 100,
+    "steps": 17481,
+    "mean_return": -127.4,
+    "returns": [
+      -140.0,
+      -113.0,
+      -113.0,
+      -112.0,
+      -143.0,
+      -111.0,
+      -145.0,
+      -144.0,
+      -113.0,
+      -140.0
+    ]
+  },
+  "test_seed": 4008042,
+  "episodes": [
+    {
+      "episode": 1,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007308250000278349
+    },
+    {
+      "episode": 2,
+      "reward": -143.0,
+      "steps": 143,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006495292000181507
+    },
+    {
+      "episode": 3,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006727166999553447
+    },
+    {
+      "episode": 4,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006920916999661131
+    },
+    {
+      "episode": 5,
+      "reward": -112.0,
+      "steps": 112,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005985333000353421
+    },
+    {
+      "episode": 6,
+      "reward": -158.0,
+      "steps": 158,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007687040999371675
+    },
+    {
+      "episode": 7,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005140291999850888
+    },
+    {
+      "episode": 8,
+      "reward": -144.0,
+      "steps": 144,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006863291000627214
+    },
+    {
+      "episode": 9,
+      "reward": -200.0,
+      "steps": 200,
+      "terminated": false,
+      "truncated": true,
+      "duration_seconds": 0.00997233399994002
+    },
+    {
+      "episode": 10,
+      "reward": -112.0,
+      "steps": 112,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005889041999580513
+    },
+    {
+      "episode": 11,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005198583000492363
+    },
+    {
+      "episode": 12,
+      "reward": -140.0,
+      "steps": 140,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007756291999612586
+    },
+    {
+      "episode": 13,
+      "reward": -147.0,
+      "steps": 147,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007014124999841442
+    },
+    {
+      "episode": 14,
+      "reward": -146.0,
+      "steps": 146,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0064249160004692385
+    },
+    {
+      "episode": 15,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006656415999714227
+    },
+    {
+      "episode": 16,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005208167000091635
+    },
+    {
+      "episode": 17,
+      "reward": -149.0,
+      "steps": 149,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006713582999509526
+    },
+    {
+      "episode": 18,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006724707999637758
+    },
+    {
+      "episode": 19,
+      "reward": -112.0,
+      "steps": 112,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004884124999989581
+    },
+    {
+      "episode": 20,
+      "reward": -146.0,
+      "steps": 146,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006438624999645981
+    },
+    {
+      "episode": 21,
+      "reward": -143.0,
+      "steps": 143,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006465417000072193
+    },
+    {
+      "episode": 22,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0049162920004164334
+    },
+    {
+      "episode": 23,
+      "reward": -152.0,
+      "steps": 152,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006558666000273661
+    },
+    {
+      "episode": 24,
+      "reward": -143.0,
+      "steps": 143,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0062909580001360155
+    },
+    {
+      "episode": 25,
+      "reward": -112.0,
+      "steps": 112,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004992916000446712
+    },
+    {
+      "episode": 26,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006339749999824562
+    },
+    {
+      "episode": 27,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005494833999364346
+    },
+    {
+      "episode": 28,
+      "reward": -152.0,
+      "steps": 152,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006737249999787309
+    },
+    {
+      "episode": 29,
+      "reward": -153.0,
+      "steps": 153,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.00676404099976935
+    },
+    {
+      "episode": 30,
+      "reward": -148.0,
+      "steps": 148,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006776291000278434
+    },
+    {
+      "episode": 31,
+      "reward": -140.0,
+      "steps": 140,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006030915999872377
+    },
+    {
+      "episode": 32,
+      "reward": -200.0,
+      "steps": 200,
+      "terminated": false,
+      "truncated": true,
+      "duration_seconds": 0.008948959000008472
+    },
+    {
+      "episode": 33,
+      "reward": -140.0,
+      "steps": 140,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006100207999224949
+    },
+    {
+      "episode": 34,
+      "reward": -150.0,
+      "steps": 150,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006661249999524443
+    },
+    {
+      "episode": 35,
+      "reward": -146.0,
+      "steps": 146,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006346166999719571
+    },
+    {
+      "episode": 36,
+      "reward": -147.0,
+      "steps": 147,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006388208999851486
+    },
+    {
+      "episode": 37,
+      "reward": -112.0,
+      "steps": 112,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004959707999660168
+    },
+    {
+      "episode": 38,
+      "reward": -143.0,
+      "steps": 143,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.00622666700019181
+    },
+    {
+      "episode": 39,
+      "reward": -111.0,
+      "steps": 111,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004811208000319311
+    },
+    {
+      "episode": 40,
+      "reward": -111.0,
+      "steps": 111,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004899167000075977
+    },
+    {
+      "episode": 41,
+      "reward": -152.0,
+      "steps": 152,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006690958000035607
+    },
+    {
+      "episode": 42,
+      "reward": -152.0,
+      "steps": 152,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006769417000214162
+    },
+    {
+      "episode": 43,
+      "reward": -115.0,
+      "steps": 115,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005324250000739994
+    },
+    {
+      "episode": 44,
+      "reward": -157.0,
+      "steps": 157,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006815458000346553
+    },
+    {
+      "episode": 45,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0049233330000788555
+    },
+    {
+      "episode": 46,
+      "reward": -147.0,
+      "steps": 147,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006892000000334519
+    },
+    {
+      "episode": 47,
+      "reward": -110.0,
+      "steps": 110,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0048265409996020026
+    },
+    {
+      "episode": 48,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006536124999911408
+    },
+    {
+      "episode": 49,
+      "reward": -111.0,
+      "steps": 111,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004941790999509976
+    },
+    {
+      "episode": 50,
+      "reward": -148.0,
+      "steps": 148,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006441708999773255
+    },
+    {
+      "episode": 51,
+      "reward": -141.0,
+      "steps": 141,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006292582999776641
+    },
+    {
+      "episode": 52,
+      "reward": -140.0,
+      "steps": 140,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006186291999256355
+    },
+    {
+      "episode": 53,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006413332999727572
+    },
+    {
+      "episode": 54,
+      "reward": -159.0,
+      "steps": 159,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007135916999686742
+    },
+    {
+      "episode": 55,
+      "reward": -115.0,
+      "steps": 115,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005015208000259008
+    },
+    {
+      "episode": 56,
+      "reward": -148.0,
+      "steps": 148,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006740374999935739
+    },
+    {
+      "episode": 57,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.00496366700008366
+    },
+    {
+      "episode": 58,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004982624999684049
+    },
+    {
+      "episode": 59,
+      "reward": -111.0,
+      "steps": 111,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004942209000546427
+    },
+    {
+      "episode": 60,
+      "reward": -152.0,
+      "steps": 152,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006965874999877997
+    },
+    {
+      "episode": 61,
+      "reward": -148.0,
+      "steps": 148,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006475416000284895
+    },
+    {
+      "episode": 62,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005273667000437854
+    },
+    {
+      "episode": 63,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006346207999740727
+    },
+    {
+      "episode": 64,
+      "reward": -147.0,
+      "steps": 147,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006408375000319211
+    },
+    {
+      "episode": 65,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005215166999732901
+    },
+    {
+      "episode": 66,
+      "reward": -143.0,
+      "steps": 143,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006390583000211336
+    },
+    {
+      "episode": 67,
+      "reward": -147.0,
+      "steps": 147,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0063902499996402184
+    },
+    {
+      "episode": 68,
+      "reward": -150.0,
+      "steps": 150,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0068070830002398
+    },
+    {
+      "episode": 69,
+      "reward": -115.0,
+      "steps": 115,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005064957999820763
+    },
+    {
+      "episode": 70,
+      "reward": -148.0,
+      "steps": 148,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006929625000339001
+    },
+    {
+      "episode": 71,
+      "reward": -144.0,
+      "steps": 144,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006546374999743421
+    },
+    {
+      "episode": 72,
+      "reward": -111.0,
+      "steps": 111,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007106375000148546
+    },
+    {
+      "episode": 73,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006268457999794919
+    },
+    {
+      "episode": 74,
+      "reward": -148.0,
+      "steps": 148,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007520583999394148
+    },
+    {
+      "episode": 75,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005347625000467815
+    },
+    {
+      "episode": 76,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004937083999720926
+    },
+    {
+      "episode": 77,
+      "reward": -144.0,
+      "steps": 144,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006285500000558386
+    },
+    {
+      "episode": 78,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005148416999873007
+    },
+    {
+      "episode": 79,
+      "reward": -143.0,
+      "steps": 143,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006265791999794601
+    },
+    {
+      "episode": 80,
+      "reward": -200.0,
+      "steps": 200,
+      "terminated": false,
+      "truncated": true,
+      "duration_seconds": 0.012976582999726816
+    },
+    {
+      "episode": 81,
+      "reward": -140.0,
+      "steps": 140,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007006499999988591
+    },
+    {
+      "episode": 82,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006777874999897904
+    },
+    {
+      "episode": 83,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.004947874999743362
+    },
+    {
+      "episode": 84,
+      "reward": -144.0,
+      "steps": 144,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006332458000542829
+    },
+    {
+      "episode": 85,
+      "reward": -140.0,
+      "steps": 140,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006418958000722341
+    },
+    {
+      "episode": 86,
+      "reward": -147.0,
+      "steps": 147,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006483791999926325
+    },
+    {
+      "episode": 87,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0051416659998722025
+    },
+    {
+      "episode": 88,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005196916999921086
+    },
+    {
+      "episode": 89,
+      "reward": -144.0,
+      "steps": 144,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.006502041000203462
+    },
+    {
+      "episode": 90,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005116541999996116
+    },
+    {
+      "episode": 91,
+      "reward": -153.0,
+      "steps": 153,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0069903749999866704
+    },
+    {
+      "episode": 92,
+      "reward": -112.0,
+      "steps": 112,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.05554983399997582
+    },
+    {
+      "episode": 93,
+      "reward": -153.0,
+      "steps": 153,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.02916987499975221
+    },
+    {
+      "episode": 94,
+      "reward": -145.0,
+      "steps": 145,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.009902999999212625
+    },
+    {
+      "episode": 95,
+      "reward": -115.0,
+      "steps": 115,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.023381791999781854
+    },
+    {
+      "episode": 96,
+      "reward": -114.0,
+      "steps": 114,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.0077931659998284886
+    },
+    {
+      "episode": 97,
+      "reward": -146.0,
+      "steps": 146,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.015698707999945327
+    },
+    {
+      "episode": 98,
+      "reward": -141.0,
+      "steps": 141,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.013907333000133804
+    },
+    {
+      "episode": 99,
+      "reward": -113.0,
+      "steps": 113,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.005221334000452771
+    },
+    {
+      "episode": 100,
+      "reward": -146.0,
+      "steps": 146,
+      "terminated": true,
+      "truncated": false,
+      "duration_seconds": 0.007040709000648349
+    }
+  ],
+  "video_seed": 5008042,
+  "demo": {
+    "episode": 1,
+    "reward": -148.0,
+    "steps": 148,
+    "terminated": true,
+    "truncated": false,
+    "duration_seconds": 0.20508979199985333
+  },
+  "checkpoint_file": "checkpoint.pt",
+  "checkpoint_sha256": "8f032df007a976467e92cd39c433112c9dfe31bba41a4a99f15f614547ed2338",
+  "video_file": "demo-episode-0.mp4",
+  "video_sha256": "346f2e0e158fefd5d5d8cc8b0e8e47607d7a8f0c7b0a47a626ba59d68f1eb5fe",
+  "timing_platform": "Darwin arm64",
+  "package_versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.1.2",
+    "torch": "2.9.1",
+    "wandb": "0.31.2"
+  }
+}
