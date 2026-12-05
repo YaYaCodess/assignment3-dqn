@@ -79,20 +79,4 @@ new experiment directly in W&B, authenticate first and run
 
 Run the agent unit tests with `python -m unittest -v`.
 
-## Fixed-step training and labeled recordings
-
-The [fixed-step results](REPORT.md#fixed-step-training) use a separate fixed-step
-protocol. The six saved result files, weights and raw recordings are in
-`results/followup/` and `videos/followup/raw/`. To reproduce a run in a
-fresh output directory, copy the project with its original results and
-without those fixed-step outputs, then run, for example,
-`python followup_experiment.py MountainCar-v0 DDQN`.
-
-With FFmpeg and ffprobe on your PATH, rebuild the labeled recordings from
-the existing checkpoints and raw MP4s with the commands below. On headless
-machines, set `SDL_VIDEODRIVER=dummy` for the Gymnasium renderer.
-
-```sh
-python annotate_videos.py original
-python annotate_videos.py followup
-```
+Rebuild the six labeled assignment videos with `python annotate_videos.py original` using FFmpeg and ffprobe.
