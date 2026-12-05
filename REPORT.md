@@ -37,9 +37,26 @@ The 100 greedy test starts and the one recording start were set independently of
 
 | Environment | Discount | Epsilon start → floor, decay per step | Learning rate | Replay | Batch | Target refresh |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| CartPole-v1 | 0.99 | 0.30 → 0.02, 0.997 | 0.001 | 50,000 | 64 | 100 steps |
-| Acrobot-v1 | 0.99 | 1.00 → 0.05, 0.9999 | 0.0005 | 50,000 | 64 | 500 steps |
-| MountainCar-v0 | 0.99 | 1.00 → 0.15, 0.99993 | 0.001 | 50,000 | 64 | 100 steps |
+| CartPole-v1 | 0.99 | **0.30 → 0.02, 0.997** | 0.001 | 50,000 | 64 | **100 steps** |
+| Acrobot-v1 | 0.99 | **1.00 → 0.05, 0.9999** | **0.0005** | 50,000 | 64 | **500 steps** |
+| MountainCar-v0 | 0.99 | **1.00 → 0.15, 0.99993** | 0.001 | 50,000 | 64 | **100 steps** |
+
+Bold values highlight the exploration schedules and target refresh intervals used to train the recorded checkpoints, plus Acrobot’s lower learning rate. Both algorithms used the same settings within each environment.
+
+### Hyperparameter effects and the current recordings
+
+We changed several settings together for the current recordings. The earlier one-setting comparisons give context for each choice. Their validation scores are means over ten greedy episodes. The current success counts come from 100 held-out starts per checkpoint.
+
+| Setting | What the one-setting comparisons showed | How it applies to the current videos |
+| --- | --- | --- |
+| Discount factor γ | Lowering γ from 0.99 to 0.95 raised CartPole DQN’s greedy validation mean from 34.60 to 127.20 and lowered DDQN’s from 17.00 to 9.10. | All six recorded policies use **0.99**. The effect of lowering γ depended on the algorithm in the sweep. |
+| Epsilon decay | Faster decay gave CartPole DQN its highest exploratory training mean and lowered greedy validation for both methods. | CartPole starts at **0.30** and decays by **0.997** per step. Acrobot and MountainCar decay more slowly. MountainCar also held random training actions for up to 30 steps, which let the car build momentum. |
+| Learning rate | Halving the rate to 0.0005 gave CartPole DDQN the highest greedy validation mean in the sweep (22.90). CartPole DQN’s validation mean fell from 34.60 to 9.30. | The current CartPole and MountainCar pairs use **0.001**. The Acrobot pair uses **0.0005**. These choices were evaluated together with the rest of each configuration. |
+| Replay capacity | Reducing capacity to 10,000 left the CartPole results identical because those runs collected fewer than 10,000 transitions. | All current agents use **50,000** slots. Most of these runs exceed 10,000 transitions, so the earlier tie does not tell us how a smaller buffer would affect them. |
+| Batch size | A batch of 32 lowered greedy validation for both CartPole agents. It produced two early exploratory finishes for MountainCar DQN, while greedy validation stayed at the time limit. | The current runs use **64** samples per update for both methods. |
+
+The current DDQN recordings reach all three objectives. The matched tests give **100/100** for CartPole, **98/100** for Acrobot, and **100/100** for MountainCar. Settings such as scaling, exploration, and target refresh changed together, so the improvement is evidence for the full training configurations.
+
 
 - **CartPole** used native rewards. Divide the four observation components by `[2.4, 3.0, 0.21, 3.5]` to put positions, angles and velocities on comparable numerical scales. A successful test balanced to 500 steps without a failure termination.
 - **Acrobot** used native rewards and observations. A goal terminates the episode when the tip passes the target height.
