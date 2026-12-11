@@ -12,14 +12,27 @@ The matched comparison uses weights saved after exactly 100 training episodes. U
 
 Each row evaluates one saved checkpoint across 100 starting states. Return, steps and wall-clock duration are mean ± population standard deviation. CartPole rewards longer balance. Acrobot and MountainCar reward reaching the goal sooner.
 
-| Environment | Method | Training steps | Training time (s) | Test return | Test steps | Test time (ms) | Objective met | Recorded episode |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CartPole-v1 | DQN | 12,502 | 9.38 | 64.23 ± 8.20 | 64.23 ± 8.20 | 3.21 ± 1.00 | 0/100 | [balance lost in 62 steps](videos/annotated/trained_100_episodes/CartPole-v1-DQN.mp4) |
-| CartPole-v1 | DDQN | 18,493 | 23.00 | 500.00 ± 0.00 | 500.00 ± 0.00 | 23.38 ± 6.29 | 100/100 | [balanced in 500 steps](videos/annotated/trained_100_episodes/CartPole-v1-DDQN.mp4) |
-| Acrobot-v1 | DQN | 23,178 | 14.37 | −409.17 ± 123.51 | 409.55 ± 123.05 | 27.37 ± 10.24 | 38/100 | [goal reached in 247 steps](videos/annotated/trained_100_episodes/Acrobot-v1-DQN.mp4) |
-| Acrobot-v1 | DDQN | 22,816 | 27.86 | −135.32 ± 67.46 | 136.30 ± 67.36 | 11.46 ± 5.54 | 98/100 | [goal reached in 105 steps](videos/annotated/trained_100_episodes/Acrobot-v1-DDQN.mp4) |
-| MountainCar-v0 | DQN | 19,430 | 11.04 | −124.61 ± 23.95 | 124.61 ± 23.95 | 4.90 ± 1.25 | 91/100 | [goal reached in 121 steps](videos/annotated/trained_100_episodes/MountainCar-v0-DQN.mp4) |
-| MountainCar-v0 | DDQN | 19,145 | 12.06 | −115.26 ± 4.23 | 115.26 ± 4.23 | 4.90 ± 1.12 | 100/100 | [goal reached in 118 steps](videos/annotated/trained_100_episodes/MountainCar-v0-DDQN.mp4) |
+| Environment | Method | Training steps | Training time (s) | Test return | Test steps | Test time (ms) | Objective met |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CartPole-v1 | DQN | 12,502 | 9.38 | 64.23 ± 8.20 | 64.23 ± 8.20 | 3.21 ± 1.00 | 0/100 |
+| CartPole-v1 | DDQN | 18,493 | 23.00 | 500.00 ± 0.00 | 500.00 ± 0.00 | 23.38 ± 6.29 | 100/100 |
+| Acrobot-v1 | DQN | 23,178 | 14.37 | −409.17 ± 123.51 | 409.55 ± 123.05 | 27.37 ± 10.24 | 38/100 |
+| Acrobot-v1 | DDQN | 22,816 | 27.86 | −135.32 ± 67.46 | 136.30 ± 67.36 | 11.46 ± 5.54 | 98/100 |
+| MountainCar-v0 | DQN | 19,430 | 11.04 | −124.61 ± 23.95 | 124.61 ± 23.95 | 4.90 ± 1.25 | 91/100 |
+| MountainCar-v0 | DDQN | 19,145 | 12.06 | −115.26 ± 4.23 | 115.26 ± 4.23 | 4.90 ± 1.12 | 100/100 |
+
+### Clips in the W&B galleries
+
+Each clip shows one replay. The CartPole DQN clip uses the original sweep checkpoint. The MountainCar DQN clip shows one of the nine timeouts in its held-out tests.
+
+| Environment | Agent | Checkpoint and example | Start seed | Steps | Video outcome |
+| --- | --- | --- | ---: | ---: | --- |
+| CartPole-v1 | DQN | Original sweep, γ 0.95 | 15099011 | 153 | [Balance lost after repeated left/right tilts](videos/annotated/report_examples/CartPole-v1-DQN.mp4) |
+| CartPole-v1 | DDQN | Matched checkpoint, selected replay | 9872761 | 500 | [Balanced, moved 0.23 m right overall](videos/annotated/report_examples/CartPole-v1-DDQN.mp4) |
+| Acrobot-v1 | DQN | Matched checkpoint, standard demo | 5007042 | 247 | [Goal reached](videos/annotated/trained_100_episodes/Acrobot-v1-DQN.mp4) |
+| Acrobot-v1 | DDQN | Matched checkpoint, standard demo | 5007042 | 105 | [Goal reached](videos/annotated/trained_100_episodes/Acrobot-v1-DDQN.mp4) |
+| MountainCar-v0 | DQN | Matched checkpoint, selected held-out timeout | 8008050 | 200 | [Timed out after five reversals](videos/annotated/report_examples/MountainCar-v0-DQN.mp4) |
+| MountainCar-v0 | DDQN | Matched checkpoint, standard demo | 9008042 | 118 | [Flag reached](videos/annotated/trained_100_episodes/MountainCar-v0-DDQN.mp4) |
 
 **CartPole-v1.** DQN balanced to 500 steps in 0/100 tests and DDQN in 100/100. Their mean episode lengths were 64.23 and 500.00 steps, respectively.
 
@@ -31,9 +44,9 @@ DDQN’s target separates action selection from evaluation. The scores compare t
 
 ### Matched training protocol
 
-Both methods trained from random initialization for exactly 100 episodes per environment. Within each environment they used the same network architecture, learning settings, pseudorandom seed and reset sequence. The target calculation was the only algorithmic difference. Greedy validation ran every five episodes on the same ten starts without updating the networks. The test and recorded demonstration always used the weights saved after episode 100.
+Both methods trained from random initialization for exactly 100 episodes per environment. Within each environment they used the same network architecture, learning settings, pseudorandom seed and reset sequence. The target calculation was the only algorithmic difference. Greedy validation ran every five episodes on the same ten starts without updating the networks. The matched tests and standard recordings used the weights saved after episode 100.
 
-The 100 greedy test starts and the one recording start were set independently of training and validation. Training seeds were 42 for CartPole, 7042 for Acrobot and 8042 for MountainCar. Each training reset uses the initial seed plus the zero-based episode index. Validation starts at seed +1,000,000 for CartPole and MountainCar and +45,000 for Acrobot. For CartPole and Acrobot, test starts at seed +4,000,000 and the recording uses seed +5,000,000. For MountainCar, test starts at seed +8,000,000 and the recording uses seed +9,000,000. Timing excludes validation, file writes and video recording. These runs were on arm64 macOS. Runs for different environments overlapped, so timing includes variable system load.
+The 100 greedy test starts and standard recording starts were set independently of training and validation. Training seeds were 42 for CartPole, 7042 for Acrobot and 8042 for MountainCar. Each training reset uses the initial seed plus the zero-based episode index. Validation starts at seed +1,000,000 for CartPole and MountainCar and +45,000 for Acrobot. For CartPole and Acrobot, test starts at seed +4,000,000 and the standard recording uses seed +5,000,000. For MountainCar, test starts at seed +8,000,000 and the standard recording uses seed +9,000,000. Timing excludes validation, file writes and video recording. These runs were on arm64 macOS. Runs for different environments overlapped, so timing includes variable system load.
 
 | Environment | Discount | Epsilon start → floor, decay per step | Learning rate | Replay | Batch | Target refresh |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
